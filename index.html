@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aaron Thomas Abraham — Financial Analyst</title>
+<meta name="description" content="Aaron Thomas Abraham — aspiring financial analyst pursuing an MDA in Financial Analytics at VCU. Portfolio, projects, and resume." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f2747;
+    --navy-light: #1d3a6b;
+    --accent: #b8935a;
+    --bg: #ffffff;
+    --bg-soft: #f7f5f0;
+    --text: #1a1a1a;
+    --text-muted: #5a6578;
+    --border: #e4e4e4;
+    --shadow: 0 4px 24px rgba(15, 39, 71, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.65;
+    font-weight: 400;
+  }
+  h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; color: var(--navy); }
+  h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.15; letter-spacing: -0.5px; }
+  h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); margin-bottom: 0.5rem; }
+  h3 { font-size: 1.25rem; margin-bottom: 0.4rem; font-family: 'Inter', sans-serif; font-weight: 600; letter-spacing: -0.2px; }
+  p { color: var(--text-muted); }
+  a { color: var(--navy); text-decoration: none; transition: color 0.2s; }
+  a:hover { color: var(--accent); }
+
+  /* Navigation */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 0;
+  }
+  .nav-container {
+    max-width: 1100px; margin: 0 auto; padding: 0 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif; font-weight: 700;
+    font-size: 1.25rem; color: var(--navy);
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.92rem; font-weight: 500; color: var(--text);
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 2px; background: var(--accent);
+    transition: width 0.25s;
+  }
+  .nav-links a:hover::after { width: 100%; }
+  .menu-toggle { display: none; background: none; border: none; cursor: pointer; font-size: 1.5rem; color: var(--navy); }
+
+  /* Hero */
+  .hero {
+    padding: 6rem 2rem 5rem;
+    background: linear-gradient(180deg, var(--bg-soft) 0%, var(--bg) 100%);
+    text-align: center;
+  }
+  .hero-inner { max-width: 900px; margin: 0 auto; }
+  .hero .tagline {
+    display: inline-block;
+    font-size: 0.85rem; font-weight: 500; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 { margin-bottom: 1.25rem; }
+  .hero .subtitle {
+    font-size: 1.2rem; max-width: 650px; margin: 0 auto 2.5rem;
+    color: var(--text-muted);
+  }
+  .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 0.85rem 1.75rem;
+    border-radius: 4px; font-weight: 500; font-size: 0.95rem;
+    transition: all 0.2s; cursor: pointer; border: 1.5px solid transparent;
+  }
+  .btn-primary { background: var(--navy); color: white; }
+  .btn-primary:hover { background: var(--navy-light); color: white; transform: translateY(-2px); box-shadow: var(--shadow); }
+  .btn-secondary { background: transparent; color: var(--navy); border-color: var(--navy); }
+  .btn-secondary:hover { background: var(--navy); color: white; }
+
+  /* Sections */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1000px; margin: 0 auto; }
+  .section-header {
+    margin-bottom: 3rem; text-align: center;
+  }
+  .section-header .label {
+    display: inline-block;
+    font-size: 0.8rem; font-weight: 600; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 2px;
+    margin-bottom: 0.75rem;
+  }
+  .section-header .divider {
+    width: 50px; height: 2px; background: var(--accent);
+    margin: 1rem auto 0;
+  }
+
+  /* About */
+  .about-text {
+    font-size: 1.1rem; line-height: 1.85;
+    max-width: 780px; margin: 0 auto; text-align: center;
+    color: var(--text);
+  }
+  .highlights {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .highlight-card {
+    padding: 1.75rem 1.25rem; text-align: center;
+    background: var(--bg-soft); border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  .highlight-card .number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--navy);
+    display: block; margin-bottom: 0.25rem;
+  }
+  .highlight-card .label {
+    font-size: 0.85rem; color: var(--text-muted); font-weight: 500;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+
+  /* Education/Experience */
+  .bg-soft { background: var(--bg-soft); }
+  .timeline { max-width: 800px; margin: 0 auto; }
+  .timeline-item {
+    background: white; padding: 1.75rem 2rem; border-radius: 6px;
+    border-left: 3px solid var(--accent);
+    margin-bottom: 1.25rem; box-shadow: var(--shadow);
+    transition: transform 0.2s;
+  }
+  .timeline-item:hover { transform: translateX(4px); }
+  .timeline-head {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem;
+  }
+  .timeline-date {
+    font-size: 0.85rem; color: var(--text-muted);
+    font-weight: 500; white-space: nowrap;
+  }
+  .timeline-institution {
+    font-size: 0.95rem; color: var(--navy); font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+  .timeline-item p { font-size: 0.95rem; }
+  .timeline-item ul { margin-top: 0.5rem; padding-left: 1.25rem; }
+  .timeline-item li { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0.35rem; }
+
+  /* Projects */
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: white; padding: 2rem; border-radius: 6px;
+    border: 1px solid var(--border); transition: all 0.25s;
+    display: flex; flex-direction: column;
+  }
+  .project-card:hover {
+    transform: translateY(-4px); box-shadow: var(--shadow);
+    border-color: var(--accent);
+  }
+  .project-icon {
+    width: 42px; height: 42px; border-radius: 6px;
+    background: var(--bg-soft); color: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; margin-bottom: 1rem;
+  }
+  .project-card h3 { margin-bottom: 0.75rem; }
+  .project-card p { font-size: 0.95rem; flex-grow: 1; }
+  .project-tags {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem;
+  }
+  .tag {
+    font-size: 0.75rem; padding: 0.3rem 0.75rem;
+    background: var(--bg-soft); color: var(--navy);
+    border-radius: 3px; font-weight: 500;
+  }
+
+  /* Skills */
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-block {
+    padding: 2rem; border-radius: 6px;
+    background: white; border: 1px solid var(--border);
+  }
+  .skill-block h3 {
+    font-size: 1.05rem; margin-bottom: 1rem;
+    padding-bottom: 0.75rem; border-bottom: 2px solid var(--accent);
+    display: inline-block;
+  }
+  .skill-list {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .skill-pill {
+    padding: 0.45rem 0.9rem; background: var(--bg-soft);
+    border-radius: 3px; font-size: 0.88rem;
+    color: var(--text); font-weight: 500;
+  }
+
+  /* Certifications */
+  .cert-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem; margin-top: 2rem;
+  }
+  .cert-item {
+    padding: 1.25rem 1.5rem; background: white;
+    border: 1px solid var(--border); border-radius: 6px;
+    display: flex; align-items: center; gap: 1rem;
+    transition: all 0.2s;
+  }
+  .cert-item:hover { border-color: var(--accent); transform: translateX(4px); }
+  .cert-check {
+    flex-shrink: 0; width: 28px; height: 28px;
+    border-radius: 50%; background: var(--accent);
+    color: white; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.9rem;
+  }
+  .cert-item span { font-size: 0.92rem; font-weight: 500; color: var(--text); }
+
+  /* Contact */
+  .contact-section {
+    background: var(--navy); color: white;
+    text-align: center; padding: 5rem 2rem;
+  }
+  .contact-section h2 { color: white; }
+  .contact-section .label { color: var(--accent); }
+  .contact-section .divider { background: var(--accent); }
+  .contact-section p { color: rgba(255,255,255,0.8); margin: 1rem auto 2.5rem; max-width: 550px; }
+  .contact-links {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  }
+  .contact-btn {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 0.85rem 1.5rem; border-radius: 4px;
+    background: rgba(255,255,255,0.08); color: white;
+    border: 1px solid rgba(255,255,255,0.2);
+    font-size: 0.95rem; font-weight: 500;
+    transition: all 0.2s;
+  }
+  .contact-btn:hover {
+    background: var(--accent); color: white;
+    border-color: var(--accent); transform: translateY(-2px);
+  }
+
+  /* Footer */
+  footer {
+    background: #0a1a30; color: rgba(255,255,255,0.6);
+    text-align: center; padding: 2rem; font-size: 0.88rem;
+  }
+  footer a { color: var(--accent); }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .nav-links {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; background: white; padding: 1.5rem 2rem;
+      gap: 1.25rem; border-bottom: 1px solid var(--border);
+    }
+    .nav-links.active { display: flex; }
+    .menu-toggle { display: block; }
+    .hero { padding: 4rem 1.5rem 3.5rem; }
+    section { padding: 3.5rem 1.5rem; }
+    .timeline-item, .project-card, .skill-block { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-container">
+    <div class="nav-logo">Aaron Thomas Abraham</div>
+    <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')">☰</button>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <span class="tagline">Financial Analytics · Richmond, VA</span>
+    <h1>Aaron Thomas Abraham</h1>
+    <p class="subtitle">
+      Aspiring financial analyst pursuing an MDA in Financial Analytics at Virginia Commonwealth University — blending financial analysis, predictive modeling, and data-driven decision making.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">Get in Touch</a>
+      <a href="Aaron_Resume_Final.pdf" download class="btn btn-secondary">Download Resume</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-header">
+      <span class="label">About</span>
+      <h2>Professional Summary</h2>
+      <div class="divider"></div>
+    </div>
+    <p class="about-text">
+      Dedicated and aspiring financial analyst with a strong academic background, currently pursuing an MDA (Masters in Decision Analytics) with a concentration in Financial Analytics. Acquainted with financial analysis, budgeting, and cost accounting using industry-standard tools, while actively applying R and Python for data analysis, predictive modeling, and automation of reporting processes. Driven by problem-solving, creative planning, and efficient time management.
+    </p>
+    <div class="highlights">
+      <div class="highlight-card">
+        <span class="number">3</span>
+        <span class="label">Degrees Across Finance</span>
+      </div>
+      <div class="highlight-card">
+        <span class="number">9.32</span>
+        <span class="label">B.Com CGPA</span>
+      </div>
+      <div class="highlight-card">
+        <span class="number">4+</span>
+        <span class="label">Certifications</span>
+      </div>
+      <div class="highlight-card">
+        <span class="number">4</span>
+        <span class="label">Languages Spoken</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="bg-soft">
+  <div class="container">
+    <div class="section-header">
+      <span class="label">Academics</span>
+      <h2>Education</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-head">
+          <h3>Masters in Decision Analytics — Financial Analytics</h3>
+          <span class="timeline-date">Expected May 2026</span>
+        </div>
+        <div class="timeline-institution">Virginia Commonwealth University · Richmond, VA</div>
+        <p><strong>GPA:</strong> 3.3 &nbsp;·&nbsp; <strong>Relevant Courses:</strong> Risk &amp; Decision Analytics, Financial Modelling &amp; Analysis, Financial Analytics</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-head">
+          <h3>Post Graduate Diploma in Management</h3>
+          <span class="timeline-date">May 2025</span>
+        </div>
+        <div class="timeline-institution">Rajagiri Business School · Kochi, Kerala</div>
+        <p><strong>CGPA:</strong> 7.89</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-head">
+          <h3>B.Com — International Accounting &amp; Finance</h3>
+          <span class="timeline-date">May 2024</span>
+        </div>
+        <div class="timeline-institution">Loyola Academy Degree &amp; PG College · Secunderabad, Telangana</div>
+        <p><strong>CGPA:</strong> 9.32</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-header">
+      <span class="label">Experience</span>
+      <h2>Internship Experience</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-head">
+          <h3>Business Development Intern</h3>
+          <span class="timeline-date">Jan 2024 – Feb 2024</span>
+        </div>
+        <div class="timeline-institution">Younity.in · India</div>
+        <ul>
+          <li>Acquired knowledge in business development, corporate relations, customer relations, marketing, and market research within a community-led EdTech platform focused on upskilling and career counselling.</li>
+          <li>Engaged in market analysis and relationship-building activities to support platform growth and learner engagement.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="bg-soft">
+  <div class="container">
+    <div class="section-header">
+      <span class="label">Portfolio</span>
+      <h2>Selected Projects</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-icon">◆</div>
+        <h3>SIP Calculator Web App</h3>
+        <p>Built a Systematic Investment Plan calculator in Python &amp; Streamlit providing real-time financial projections and investment insights for retail investors.</p>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Streamlit</span>
+          <span class="tag">Finance</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">▶</div>
+        <h3>Malayalam Movie Recommender</h3>
+        <p>Developed an interactive movie recommendation system using Python and Streamlit, enabling users to discover films through a curated Malayalam cinema database.</p>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Streamlit</span>
+          <span class="tag">Data</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">✦</div>
+        <h3>UPI Impact Study</h3>
+        <p>Research study on UPI's transformative role in banking — examining digital adoption, security awareness, consumer behavior, and the case for offline-capable payment solutions.</p>
+        <div class="project-tags">
+          <span class="tag">Research</span>
+          <span class="tag">FinTech</span>
+          <span class="tag">Banking</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-header">
+      <span class="label">Capabilities</span>
+      <h2>Skills &amp; Tools</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-block">
+        <h3>Tools &amp; Software</h3>
+        <div class="skill-list">
+          <span class="skill-pill">Microsoft Excel</span>
+          <span class="skill-pill">Microsoft Word</span>
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">R</span>
+          <span class="skill-pill">Streamlit</span>
+          <span class="skill-pill">Canva</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <h3>Core Competencies</h3>
+        <div class="skill-list">
+          <span class="skill-pill">Financial Analysis</span>
+          <span class="skill-pill">Budgeting</span>
+          <span class="skill-pill">Cost Accounting</span>
+          <span class="skill-pill">Predictive Modeling</span>
+          <span class="skill-pill">Data Entry</span>
+          <span class="skill-pill">Event Management</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <h3>Languages</h3>
+        <div class="skill-list">
+          <span class="skill-pill">English (Fluent)</span>
+          <span class="skill-pill">Malayalam (Native)</span>
+          <span class="skill-pill">Hindi (Conversational)</span>
+          <span class="skill-pill">Telugu (Conversational)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top: 4rem;">
+      <span class="label">Credentials</span>
+      <h2>Certifications</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-item">
+        <div class="cert-check">✓</div>
+        <span>Microsoft Office Specialist — Excel Associate (Office 2019)</span>
+      </div>
+      <div class="cert-item">
+        <div class="cert-check">✓</div>
+        <span>Investment Banking Job Simulation — JP Morgan (Forage)</span>
+      </div>
+      <div class="cert-item">
+        <div class="cert-check">✓</div>
+        <span>Supply Chain Management — National Workshop</span>
+      </div>
+      <div class="cert-item">
+        <div class="cert-check">✓</div>
+        <span>Effective Writing — NPTEL</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="label">Let's Connect</span>
+      <h2>Get in Touch</h2>
+      <div class="divider"></div>
+    </div>
+    <p>Open to opportunities in financial analysis, analytics, and investment research. Feel free to reach out — I'd love to hear from you.</p>
+    <div class="contact-links">
+      <a href="mailto:aaronthomas9035@gmail.com" class="contact-btn">✉ aaronthomas9035@gmail.com</a>
+      <a href="tel:+18043041107" class="contact-btn">✆ (804) 304-1107</a>
+      <a href="https://www.linkedin.com/in/aaronthomas22" target="_blank" rel="noopener" class="contact-btn">in LinkedIn</a>
+      <a href="Aaron_Resume_Final.pdf" download class="contact-btn">⬇ Download Resume</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Aaron Thomas Abraham · Richmond, VA · Built with care</p>
+</footer>
+
+<script>
+  // Close mobile menu when a link is clicked
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.querySelector('.nav-links').classList.remove('active');
+    });
+  });
+</script>
+
+</body>
+</html>
